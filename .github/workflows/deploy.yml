@@ -41,7 +41,6 @@ jobs:
           echo "VITE_EMAILJS_USER_ID=${{ secrets.VITE_EMAILJS_USER_ID }}" >> .env
           echo "VITE_GEMINI_API_KEY=${{ secrets.VITE_GEMINI_API_KEY }}" >> .env
           echo "VITE_EMAIL=${{ secrets.VITE_EMAIL }}" >> .env
-          echo "VITE_PHONE_NUMBER=${{ secrets.VITE_PHONE_NUMBER }}" >> .env
       - name: Build
         run: pnpm run build
       - name: Setup Pages
