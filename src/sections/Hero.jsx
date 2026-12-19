@@ -5,6 +5,7 @@ import { useMediaQuery } from "react-responsive";
 import { calculateSizes } from "../constants/index";
 import Button from "../components/Button";
 import CanvasLoader from "../components/CanvasLoader";
+import WebGLGuard from "../components/WebGLGuard";
 
 const HeroCamera = lazy(() => import("../components/HeroCamera"));
 const Rings = lazy(() => import("../components/Rings"));
@@ -28,26 +29,35 @@ const Hero = () => {
         </p>
       </div>
       <div className="w-full h-full absolute inset-0">
-        <Canvas className="w-full h-full">
-          <Suspense fallback={<CanvasLoader />}>
-            <PerspectiveCamera makeDefault position={[0, 0, 20]} />
-            <HeroCamera isMobile={isMobile}>
-              <HackerRoom
-                position={sizes.deskPosition}
-                rotation={[0, -Math.PI, 0]}
-                scale={sizes.deskScale}
-              />
-            </HeroCamera>
-            <group>
-              {/* <Target position={sizes.targetPosition} /> */}
-              <ReactLogo position={sizes.reactLogoPosition} />
-              <Rings position={sizes.ringPosition} />
-              <Cube position={sizes.cubePosition} />
-            </group>
-            <ambientLight intensity={1} />
-            <directionalLight position={[10, 10, 10]} intensity={0.5} />
-          </Suspense>
-        </Canvas>
+        <WebGLGuard
+          fallback={
+            <img
+              src="/porfolio-3d/assets/fallback/hero.webp"
+              alt=""
+              className="w-full h-full object-contain sm:object-cover"
+            />
+          }
+        >
+          <Canvas className="w-full h-full">
+            <Suspense fallback={<CanvasLoader />}>
+              <PerspectiveCamera makeDefault position={[0, 0, 20]} />
+              <HeroCamera isMobile={isMobile}>
+                <HackerRoom
+                  position={sizes.deskPosition}
+                  rotation={[0, -Math.PI, 0]}
+                  scale={sizes.deskScale}
+                />
+              </HeroCamera>
+              <group>
+                <ReactLogo position={sizes.reactLogoPosition} />
+                <Rings position={sizes.ringPosition} />
+                <Cube position={sizes.cubePosition} />
+              </group>
+              <ambientLight intensity={1} />
+              <directionalLight position={[10, 10, 10]} intensity={0.5} />
+            </Suspense>
+          </Canvas>
+        </WebGLGuard>
       </div>
       <div className="absolute bottom-7 left-0 right-0 w-full z-10 c-space">
         <a href="#about" className="w-fit">

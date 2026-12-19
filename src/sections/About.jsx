@@ -1,6 +1,7 @@
 import Globe from "react-globe.gl";
 import { aboutMe } from "../constants";
 import Button from "../components/Button";
+import WebGLGuard from "../components/WebGLGuard";
 import { useState, useEffect, useRef } from "react";
 
 const About = () => {
@@ -44,21 +45,29 @@ const About = () => {
         <div className="col-span-1 xl:row-span-4">
           <div className="grid-container">
             <div className="rounded-3xl w-full sm:h-[326px] h-fit flex justify-center items-center">
-              <Globe
-                height={326}
-                width={326}
-                backgroundColor="rgba(0,0,0,0)"
-                showAtmosphere
-                showGraticules
-                globeImageUrl={
-                  "//unpkg.com/three-globe/example/img/earth-night.jpg"
+              <WebGLGuard
+                fallback={
+                  <img
+                    src="/porfolio-3d/assets/fallback/globe.webp"
+                    alt="Globe"
+                    className="w-[326px] max-w-full aspect-square object-contain"
+                  />
                 }
-                bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
-              />
+              >
+                <Globe
+                  height={326}
+                  width={326}
+                  backgroundColor="rgba(0,0,0,0)"
+                  showAtmosphere
+                  showGraticules
+                  globeImageUrl="/porfolio-3d/assets/globe/earth-night.jpg"
+                  bumpImageUrl="/porfolio-3d/assets/globe/earth-topology.png"
+                />
+              </WebGLGuard>
             </div>
             <div>
               <p className="grid-headtext">
-                I work remotely accross most timezones.
+                I work remotely across most timezones.
               </p>
               <p className="grid-subtext">
                 I&apos;m based in Vietnam, with remote work available.

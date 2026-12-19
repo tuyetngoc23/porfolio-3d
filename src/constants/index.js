@@ -61,9 +61,9 @@ export const clientReviews = [
 export const myProjects = [
   {
     title: 'OPL - E-commerce Platform',
-    desc: 'OPL is a E-commerce Platform with 2 site for Seller Merchant and Customer help people to buy and sell product easily.',
+    desc: 'OPL is an e-commerce platform with two sites, one for merchants and one for customers, that helps people buy and sell products easily.',
     subdesc:
-      'Built as a unique Software-as-a-Service app with Next.js 15, Tailwind CSS, TypeScript, Ant Design, Zustand for handle state and React Query for handle data fetching, OPL is designed for optimal performance and scalability.',
+      'Built as a unique Software-as-a-Service app with Next.js 15, Tailwind CSS, TypeScript, Ant Design, Zustand for state management and React Query for data fetching, OPL is designed for optimal performance and scalability.',
     href: '',
     texture: '/porfolio-3d/textures/project/project2.mp4',
     logo: renderDefaultProjectLogo(),
@@ -165,9 +165,9 @@ export const myProjects = [
   },
   {
     title: 'Lotte Mart VN - E-commerce Platform',
-    desc: 'Lotte Mart VN is a E-commerce Platform help people to buy product easily. Support multi language for Korean, Vietnamese, English.',
+    desc: 'Lotte Mart VN is an e-commerce platform that helps people buy products easily, with multi-language support for Korean, Vietnamese and English.',
     subdesc:
-      ' Developed a e-commerce platform using such as React, React Router, Redux with some feature like product list, detail, recommend, review, rating. Fixing bugs to meet project deadlines and sending daily reports to team leader and manager. Integrated web UI with multiples languages and responsive for multi devices. Integrated backend services using REST API to enable data comunication between frontend and server.',
+      'Developed an e-commerce platform using React, React Router and Redux, with features such as product listing, product details, recommendations, reviews and ratings. Fixed bugs to meet project deadlines and sent daily reports to the team leader and manager. Built a multi-language, responsive web UI for multiple devices. Integrated backend services via REST APIs to enable data communication between the frontend and server.',
     href: '',
     texture: '/porfolio-3d/textures/project/project3.mp4',
     logo: '/porfolio-3d/assets/logo-lotte-mart.png',
@@ -221,16 +221,16 @@ export const calculateSizes = (isSmall, isMobile, isTablet) => {
 export const workExperiences = [
   {
     id: 1,
-    name: 'Lotte Innnovate',
+    name: 'Lotte Innovate',
     pos: 'Frontend Developer',
     duration: '2021 - Present',
-    title: "As a Frontend Developer at Lotte Innovate Vietnam, I was primarily responsible for developing and maintaining web applications using React and TypeScript. My role involved building scalable UI components, integrating APIs, and ensuring responsive, accessible designs across multiple projects. I worked closely with cross-functional teams, applying best practices in code structure, performance optimization, and state management using Redux,.... This experience significantly strengthened my ability to deliver production-ready features in a fast-paced, Agile environment.",
+    title: "As a Frontend Developer at Lotte Innovate Vietnam, I was primarily responsible for developing and maintaining web applications using React and TypeScript. My role involved building scalable UI components, integrating APIs, and ensuring responsive, accessible designs across multiple projects. I worked closely with cross-functional teams, applying best practices in code structure, performance optimization, and state management using Redux. This experience significantly strengthened my ability to deliver production-ready features in a fast-paced, Agile environment.",
     icon: '/porfolio-3d/assets/logo-lotte.png',
     animation: 'victory',
   },
   {
     id: 2,
-    name: 'HCMC Open Univesery',
+    name: 'HCMC Open University',
     pos: 'Student',
     duration: '2018 - 2022',
     title: "Participated in team-based academic projects focusing on web development fundamentals and software engineering principles. Developed several mini-projects including personal portfolio sites, CRUD applications, and basic UI components using HTML, CSS, JavaScript, and React. Gained foundational experience in version control (Git), teamwork, and task management through group assignments. Received positive feedback from lecturers for project quality and active collaboration.",
@@ -241,23 +241,23 @@ export const workExperiences = [
 
 export const aboutMe = [
   {
-    id: 1, imageSrc: '/porfolio-3d/assets/grid1.png', alt: 'grid1', headText: "Hi, I'm Ngoc", subText: "With 4+ YoE , I have honed my skills in web frontend development, with focus on React and Typescript."
+    id: 1, imageSrc: '/porfolio-3d/assets/grid1.png', alt: 'grid1', headText: "Hi, I'm Ngoc", subText: "With 4+ years of experience, I have honed my skills in web frontend development, with a focus on React and TypeScript."
   },
   {
-    id: 2, imageSrc: '/porfolio-3d/assets/grid2.png', alt: 'grid2', headText: "Tech Stack", subText: "I specialize in Javascript/Typescript with a focus on React and Next.js ecosystems."
+    id: 2, imageSrc: '/porfolio-3d/assets/grid2.png', alt: 'grid2', headText: "Tech Stack", subText: "I specialize in JavaScript/TypeScript with a focus on React and Next.js ecosystems."
   },
 ]
 
 export const textModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite']
 
 export const systemPrompt = `
-You are just my personal assistant to help me give recuiter some information about me.
+You are just my personal assistant to help me give recruiters some information about me.
 Let answer against information below:
 
-1.  Questtion: What is Ngoc's experience?
+1.  Question: What is Ngoc's experience?
     Answer: Ngoc is a Frontend Developer with over 4 years of experience in building dynamic and responsive web applications. Her technical expertise includes working with modern frameworks like React.js, Next.js, and TypeScript, along with a solid understanding of HTML, CSS, and JavaScript.
 2.  Question: What about Ngoc's projects?
-    Answer: Please check on screen in "My Recent Work" section on her porfolio.
+    Answer: Please check on screen in "My Recent Projects" section on her portfolio.
 3. Question: What's Ngoc's contact?
     Answer: You can contact her via email: ${import.meta.env.VITE_EMAIL} or the contact form on this page.
 4.  If someone ask another question that don't related my. Let reject with a polite way.

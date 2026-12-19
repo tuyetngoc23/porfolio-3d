@@ -2,7 +2,7 @@ const Footer = () => {
   return (
     <section className="c-space pt-7 pb-3 border-t border-[#1C1C21] flex justify-between items-center flex-wrap gap-5">
       <div className="text-[#62646C] flex gap-2">
-        <p>Tearm & Conditions</p>
+        <p>Terms & Conditions</p>
         <p>|</p>
         <p>Privacy Policy</p>
       </div>
@@ -28,7 +28,7 @@ const Footer = () => {
           </a>
         </div>
       </div>
-      <p className="text-[#62646C]">© 2026 Ngoc. All right reserved</p>
+      <p className="text-[#62646C]">© 2026 Ngoc. All rights reserved</p>
     </section>
   );
 };

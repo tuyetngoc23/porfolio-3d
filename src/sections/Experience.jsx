@@ -3,7 +3,7 @@ import { workExperiences } from "../constants";
 import { OrbitControls } from "@react-three/drei";
 import { Suspense, useState, lazy } from "react";
 import CanvasLoader from "../components/CanvasLoader";
-import ErrorBoundary  from "../components/ErrorBoundary";
+import WebGLGuard from "../components/WebGLGuard";
 
 const Developer = lazy(() => import("../components/Developer"));
 
@@ -15,7 +15,17 @@ const Experience = () => {
         <h3 className="head-text">My Work Experience</h3>
         <div className="work-container">
           <div className="work-canvas">
-            <ErrorBoundary>
+            <WebGLGuard
+              fallback={
+                <div className="relative h-full min-h-96">
+                  <img
+                    src="/porfolio-3d/assets/fallback/developer.webp"
+                    alt=""
+                    className="absolute inset-0 w-full h-full object-contain"
+                  />
+                </div>
+              }
+            >
               <Canvas dpr={[1, 2]}>
                 <ambientLight intensity={3} />
                 <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
@@ -29,7 +39,7 @@ const Experience = () => {
                   />
                 </Suspense>
               </Canvas>
-            </ErrorBoundary>
+            </WebGLGuard>
           </div>
           <div className="work-content">
             <div className="sm:py-10 py-5 sm:px-5 px-2.5">

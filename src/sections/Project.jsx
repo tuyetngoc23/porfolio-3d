@@ -3,7 +3,7 @@ import { useState, lazy, Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Center, OrbitControls } from "@react-three/drei";
 import CanvasLoader from "../components/CanvasLoader";
-import ErrorBoundary  from "../components/ErrorBoundary";
+import WebGLGuard from "../components/WebGLGuard";
 
 const DemoComputer = lazy(() => import("../components/DemoComputer"));
 
@@ -62,7 +62,13 @@ const Project = () => {
               </div>
               <button
                 className="flex items-center cursor-pointer gap-2 text-[#AFB0B6] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none"
-                onClick={() => window.open(currentProject.href, "_blank")}
+                onClick={() =>
+                  window.open(
+                    currentProject.href,
+                    "_blank",
+                    "noopener,noreferrer",
+                  )
+                }
                 disabled={!currentProject.href}
               >
                 <p>Check Live Site</p>
@@ -98,7 +104,22 @@ const Project = () => {
           </div>
         </div>
         <div className="border border-[#1C1C21] bg-[#0E0E10] rounded-lg h-96 md:h-full">
-          <ErrorBoundary>
+          <WebGLGuard
+            fallback={
+              <div className="relative h-full min-h-96">
+                <video
+                  key={currentProject.texture}
+                  src={currentProject.texture}
+                  aria-label={currentProject.title}
+                  className="absolute inset-0 w-full h-full object-contain"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                />
+              </div>
+            }
+          >
             <Canvas dpr={[1, 2]}>
               <ambientLight intensity={Math.PI} />
               <directionalLight position={[10, 10, 5]} />
@@ -115,7 +136,7 @@ const Project = () => {
               </Center>
               <OrbitControls maxPolarAngle={Math.PI / 2} enableZoom={false} />
             </Canvas>
-          </ErrorBoundary>
+          </WebGLGuard>
         </div>
       </div>
     </section>

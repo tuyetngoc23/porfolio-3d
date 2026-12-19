@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import ErrorBoundary from "./components/ErrorBoundary";
 import Hero from "./sections/Hero";
 import Navbar from "./sections/Navbar";
 
@@ -9,18 +10,22 @@ const Footer = lazy(() => import("./sections/Footer"));
 const Project = lazy(() => import("./sections/Project"));
 const Chatbot = lazy(() => import("./components/Chatbot"));
 
+// One boundary per section: a failing section must not blank the whole page
 const App = () => {
   return (
     <main className="max-w-7xl mx-auto">
       <Navbar />
-      <Hero />
+      <ErrorBoundary>
+        <Hero />
+      </ErrorBoundary>
       <Suspense fallback={<div className="min-h-screen" />}>
-        <About />
-        <Project />
-        <Experience />
-        <Contact />
-        <Footer />
-        <Chatbot />
+        {[About, Project, Experience, Contact, Footer, Chatbot].map(
+          (Section, index) => (
+            <ErrorBoundary key={index}>
+              <Section />
+            </ErrorBoundary>
+          ),
+        )}
       </Suspense>
     </main>
   );

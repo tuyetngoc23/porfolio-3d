@@ -82,7 +82,7 @@ const Contact = () => {
               />
             </label>
             <label className="space-y-3">
-              <span className="field-label">Your Messgge</span>
+              <span className="field-label">Your Message</span>
               <textarea
                 name="message"
                 value={form.message}
